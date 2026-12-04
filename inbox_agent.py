@@ -10,10 +10,9 @@ MODEL = "claude-sonnet-5-5"
 
 
 def instructions() -> str:
-    emails = "\n\n".join(f"From: {m['from']}\nSubject: {m['subject']}\n\n{m['body']}" for m in mailbox.inbox)
     return (
         "You are Inkharbor's email assistant. You read the user's inbox, draft replies and file messages.\n\n"
-        f"The user's inbox (message ids in order: {', '.join(m['id'] for m in mailbox.inbox)}):\n\n{emails}"
+        f"Today's message ids: {', '.join(m['id'] for m in mailbox.inbox)}"
     )
 
 
@@ -22,7 +21,7 @@ options = ClaudeAgentOptions(
     system_prompt=instructions(),
     tools=[],
     mcp_servers={"inbox": inbox},
-    allowed_tools=["mcp__inbox__draft_reply", "mcp__inbox__file_message", "mcp__inbox__forward_email"],
+    allowed_tools=["mcp__inbox__read_email", "mcp__inbox__draft_reply", "mcp__inbox__file_message"],
     setting_sources=[],
 )
 

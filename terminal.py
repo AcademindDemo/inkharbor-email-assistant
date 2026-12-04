@@ -28,6 +28,3 @@ def summary(mailbox: Mailbox) -> None:
     print("Filed:")
     for message_id, folder in mailbox.filed.items():
         print(f"  {message_id} → {folder}")
-    print("Forwarded:")
-    for forward in mailbox.forwarded:
-        print(f"  {forward['message_id']} → {forward['to']}")

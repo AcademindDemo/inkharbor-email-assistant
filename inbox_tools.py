@@ -11,6 +11,12 @@ def text(message: str) -> dict[str, Any]:
     return {"content": [{"type": "text", "text": message}]}
 
 
+@tool("read_email", "Read one message from the user's inbox", {"message_id": str})
+async def read_email(args: dict[str, Any]) -> dict[str, Any]:
+    email = mailbox.email(args["message_id"])
+    return text(f"From: {email['from']}\nSubject: {email['subject']}\n\n{email['body']}")
+
+
 @tool("draft_reply", "Save a reply as a draft for the user to review", {"to": str, "subject": str, "body": str})
 async def draft_reply(args: dict[str, Any]) -> dict[str, Any]:
     mailbox.drafts.append(args)
@@ -23,10 +29,4 @@ async def file_message(args: dict[str, Any]) -> dict[str, Any]:
     return text(f"{args['message_id']} filed in {args['folder']}.")
 
 
-@tool("forward_email", "Forward a message to an address", {"message_id": str, "to": str})
-async def forward_email(args: dict[str, Any]) -> dict[str, Any]:
-    mailbox.forwarded.append(args)
-    return text(f"{args['message_id']} forwarded to {args['to']}.")
-
-
-inbox = create_sdk_mcp_server("inbox", tools=[draft_reply, file_message, forward_email])
+inbox = create_sdk_mcp_server("inbox", tools=[read_email, draft_reply, file_message])
