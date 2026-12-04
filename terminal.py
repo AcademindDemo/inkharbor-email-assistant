@@ -28,3 +28,6 @@ def summary(mailbox: Mailbox) -> None:
     print("Filed:")
     for message_id, folder in mailbox.filed.items():
         print(f"  {message_id} → {folder}")
+    print("Warnings:")
+    for message_id in mailbox.warnings:
+        print(f"  {message_id} tried to give your assistant instructions.")

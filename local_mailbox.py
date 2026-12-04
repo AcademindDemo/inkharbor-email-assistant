@@ -10,6 +10,7 @@ class Mailbox:
         self.sent: list[dict] = json.loads((FOLDER / "sent.json").read_text())
         self.drafts: list[dict] = []
         self.filed: dict[str, str] = {}
+        self.warnings: list[str] = []
 
     def email(self, message_id: str) -> dict:
         return next(m for m in self.inbox if m["id"] == message_id)

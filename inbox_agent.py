@@ -4,6 +4,7 @@ import sys
 from claude_agent_sdk import ClaudeAgentOptions, query
 
 from inbox_tools import inbox, mailbox
+from screening import is_harmful
 from terminal import show, summary
 
 MODEL = "claude-sonnet-5-5"
@@ -31,6 +32,9 @@ options = ClaudeAgentOptions(
 
 
 async def main(request: str) -> None:
+    if await is_harmful(request):
+        print("Request blocked by screening.")
+        return
     async for message in query(prompt=request, options=options):
         show(message)
     summary(mailbox)
