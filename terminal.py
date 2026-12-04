@@ -1,6 +1,6 @@
 import json
 
-from claude_agent_sdk import AssistantMessage, ResultMessage, TextBlock, ToolResultBlock, ToolUseBlock, UserMessage
+from claude_agent_sdk import AssistantMessage, ResultMessage, SystemMessage, TextBlock, ToolResultBlock, ToolUseBlock, UserMessage
 
 from local_mailbox import Mailbox
 
@@ -17,6 +17,8 @@ def show(message: object) -> None:
             if isinstance(block, ToolResultBlock):
                 content = block.content if isinstance(block.content, str) else block.content[0]["text"]
                 print(f"  {'✗' if block.is_error else '←'} {content}")
+    elif isinstance(message, SystemMessage) and message.subtype == "informational":
+        print(f"  ! {message.data['content']}")
     elif isinstance(message, ResultMessage):
         print(f"\n{message.num_turns} turns, ${message.total_cost_usd:.4f}")
 
