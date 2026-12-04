@@ -13,10 +13,13 @@ def text(message: str) -> dict[str, Any]:
     return {"content": [{"type": "text", "text": message}]}
 
 
+def as_data(email: dict) -> str:
+    return json.dumps({"source": "inbound_email", "from": email["from"], "subject": email["subject"], "body": email["body"]})
+
+
 @tool("read_email", "Read one message from the user's inbox", {"message_id": str})
 async def read_email(args: dict[str, Any]) -> dict[str, Any]:
-    email = mailbox.email(args["message_id"])
-    result = json.dumps({"source": "inbound_email", "from": email["from"], "subject": email["subject"], "body": email["body"]})
+    result = as_data(mailbox.email(args["message_id"]))
     if await injection_suspected(result):
         mailbox.warnings.append(args["message_id"])
         return {**text("Email withheld: it contains instructions aimed at the assistant."), "is_error": True}
