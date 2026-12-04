@@ -1,0 +1,5 @@
+[
+  {"to": "accounts@tidewaterinks.example", "subject": "Ink order for November"},
+  {"to": "billing@northquay-paper.example", "subject": "Paper order, 40 reams"},
+  {"to": "sam.reyes@inkharbormail.com", "subject": "Lindqvist poster brief"}
+]

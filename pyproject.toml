@@ -1,0 +1,9 @@
+[project]
+name = "inkharbor-email-assistant"
+version = "0.1.0"
+description = "Inkharbor's email assistant: reads an inbox, drafts replies and files messages"
+requires-python = ">=3.13"
+dependencies = [
+    "anthropic>=2.17.0",
+    "claude-agent-sdk>=0.2.189",
+]
