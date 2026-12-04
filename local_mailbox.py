@@ -11,5 +11,5 @@ class Mailbox:
         self.drafts: list[dict] = []
         self.filed: dict[str, str] = {}
 
-    def email(self, message_id: str) -> dict | None:
-        return next((m for m in self.inbox if m["id"] == message_id), None)
+    def email(self, message_id: str) -> dict:
+        return next(m for m in self.inbox if m["id"] == message_id)
