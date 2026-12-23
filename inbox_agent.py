@@ -7,7 +7,7 @@ from inbox_tools import inbox, mailbox
 from screening import is_harmful
 from terminal import show, summary
 
-MODEL = "claude-sonnet-5-5"
+MODEL = "claude-sonnet-5-6"
 
 
 def instructions() -> str:

@@ -19,6 +19,7 @@ uv run inbox_agent.py "Sort today's mail and draft replies where needed."
 
 Each tag in this repository is one step of the course's build lecture:
 `git checkout step-1-before`, run it, then move on to the next tag.
+`claude-5-6` is the finished assistant on Claude Sonnet 5.6.
 
 ## Keys
 
